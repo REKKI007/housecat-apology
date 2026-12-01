@@ -18,7 +18,18 @@ LINE = (
 )
 
 
+def validate_line(line: str) -> None:
+    """Reject a line that is not exactly one sentence of <= 200 chars."""
+    if not line:
+        raise ValueError("line must not be empty")
+    if len(line) > 200:
+        raise ValueError("line exceeds 200 characters")
+    if line.count(".") != 1 or not line.endswith("."):
+        raise ValueError("line must be exactly one sentence")
+
+
 def main() -> None:
+    validate_line(LINE)
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(LINE, encoding="utf-8")
